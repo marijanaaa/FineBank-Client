@@ -1,0 +1,27 @@
+@use '@/styles/variables' as *;
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-left: 4px solid $primary;
+  border-radius: 4px;
+  background: $gray-6;
+  color: $secondary;
+  @include text(14px, 20px);
+}
+
+.action {
+  color: $primary;
+  @include text(14px, 20px, 600);
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,21 @@
+@use '@/styles/variables' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: $secondary;
+  @include text(16px, 24px, 600);
+}
+
+.select {
+  width: 100%;
+  height: 56px;
+  padding: 0 20px;
+  border: 1px solid $gray-4;
+  border-radius: 8px;
+  background: $white;
+  color: $form-value;
+  @include text(16px, 24px);
+}

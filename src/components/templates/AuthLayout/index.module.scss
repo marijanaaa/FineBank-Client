@@ -1,0 +1,45 @@
+@use '@/styles/variables' as *;
+
+.layout {
+  min-height: 100vh;
+  padding-bottom: 48px;
+}
+
+.high {
+  padding-top: 112px;
+}
+
+.middle {
+  padding-top: 160px;
+}
+
+.low {
+  padding-top: 230px;
+}
+
+.content {
+  width: 400px;
+  margin: 0 auto;
+}
+
+.title {
+  color: $form-text;
+  text-align: center;
+  @include text(24px, 32px, 700);
+}
+
+.high .title {
+  margin-top: 34px;
+}
+
+.low .title {
+  margin-top: 40px;
+}
+
+.text {
+  max-width: 320px;
+  margin: 13px auto 0;
+  color: $gray-1;
+  text-align: center;
+  @include text(18px, 26px);
+}

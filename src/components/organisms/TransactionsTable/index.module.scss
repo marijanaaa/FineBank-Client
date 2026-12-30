@@ -1,0 +1,72 @@
+@use '@/styles/variables' as *;
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+
+  th {
+    height: 64px;
+    padding: 8px 0 0;
+    @include text(16px, 24px, 700);
+
+    &:nth-child(1) {
+      width: 22.3%;
+      padding-left: 8px;
+      text-align: left;
+    }
+
+    &:nth-child(2) {
+      width: 21.4%;
+    }
+
+    &:nth-child(3) {
+      width: 21.6%;
+    }
+
+    &:nth-child(4) {
+      width: 23.6%;
+    }
+
+    &:nth-child(5) {
+      text-align: right;
+    }
+  }
+
+  tr:not(:last-child) td,
+  th {
+    border-bottom: 1px solid $gray-6;
+  }
+
+  td {
+    height: 72px;
+    padding: 0;
+    color: $gray-1;
+    @include ellipsis;
+
+    &:first-child {
+      padding-left: 8px;
+      text-align: left;
+    }
+
+    &:last-child {
+      color: $black;
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: $secondary;
+
+  span {
+    color: $black;
+    font-weight: 600;
+    @include ellipsis;
+  }
+}

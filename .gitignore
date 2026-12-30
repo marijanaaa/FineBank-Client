@@ -1,0 +1,13 @@
+node_modules
+dist
+certs
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
+coverage
+*.tsbuildinfo
+.vscode
+.idea
+.DS_Store

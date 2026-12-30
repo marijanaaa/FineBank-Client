@@ -1,0 +1,11 @@
+.git
+.idea
+.vscode
+.env
+.env.*
+certs
+dist
+node_modules
+e2e
+playwright-report
+test-results

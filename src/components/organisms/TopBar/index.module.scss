@@ -1,0 +1,24 @@
+@use '@/styles/variables' as *;
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 88px;
+  padding: 0 32px 0 24px;
+  border-bottom: 1px solid $gray-5;
+}
+
+.greeting {
+  max-width: 600px;
+  @include text(24px, 32px, 700);
+  @include ellipsis;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: $gray-3;
+  @include text(14px, 20px);
+}

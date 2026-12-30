@@ -1,0 +1,53 @@
+@use '@/styles/variables' as *;
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+
+  th,
+  td {
+    height: 56px;
+    padding: 0;
+
+    &:first-child {
+      text-align: left;
+    }
+
+    &:last-child {
+      text-align: right;
+    }
+  }
+
+  th {
+    @include text(16px, 24px, 700);
+
+    &:nth-child(1),
+    &:nth-child(2) {
+      width: 21.7%;
+    }
+
+    &:nth-child(3) {
+      width: 21.6%;
+    }
+
+    &:nth-child(4) {
+      width: 23.9%;
+    }
+  }
+
+  tr:not(:last-child) td,
+  th {
+    border-bottom: 1px solid $gray-6;
+  }
+
+  td {
+    color: $secondary;
+
+    &:last-child {
+      color: $black;
+      font-weight: 600;
+    }
+  }
+}

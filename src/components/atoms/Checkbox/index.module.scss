@@ -1,0 +1,44 @@
+@use '@/styles/variables' as *;
+
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: $form-text;
+  cursor: pointer;
+  @include text(16px, 24px, 300);
+}
+
+.input {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.box {
+  width: 20px;
+  height: 20px;
+  border: 1px solid $form-border;
+  border-radius: 2px;
+  background: $white;
+  color: transparent;
+
+  svg {
+    margin: -1px;
+  }
+}
+
+.input:checked + .box {
+  border-color: $primary;
+  background: $primary;
+  color: $white;
+}
+
+.input:focus-visible + .box {
+  outline: 2px solid $primary;
+  outline-offset: 2px;
+}

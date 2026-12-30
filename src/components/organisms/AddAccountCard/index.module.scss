@@ -1,0 +1,12 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 288px;
+  padding-top: 100px;
+}
+
+.button {
+  width: 208px;
+}

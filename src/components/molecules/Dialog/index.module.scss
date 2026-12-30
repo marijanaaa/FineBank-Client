@@ -1,0 +1,33 @@
+@use '@/styles/variables' as *;
+
+.dialog {
+  width: 488px;
+  max-height: calc(100vh - 48px);
+  padding: 64px 64px 48px;
+  border: 0;
+  border-radius: 16px;
+  background: $white;
+  color: $black;
+  overflow-y: auto;
+
+  &::backdrop {
+    background: rgba(25, 25, 25, 0.15);
+  }
+}
+
+.title {
+  margin-bottom: 24px;
+  @include text(22px, 32px, 700);
+}
+
+.close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  border-radius: 4px;
+  color: $secondary;
+
+  &:hover {
+    color: $black;
+  }
+}

@@ -1,0 +1,27 @@
+@use '@/styles/variables' as *;
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 64px 32px;
+  color: $primary;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 40px;
+  padding: 40px;
+  color: $secondary;
+
+  h1 {
+    color: $black;
+    @include text(24px, 32px, 700);
+  }
+
+  h2 {
+    color: $black;
+    @include text(16px, 24px, 700);
+  }
+}

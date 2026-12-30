@@ -1,0 +1,25 @@
+@use '@/styles/variables' as *;
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  text-align: center;
+
+  button {
+    margin-top: 16px;
+  }
+}
+
+.title {
+  color: $secondary;
+  @include text(16px, 24px, 700);
+}
+
+.text {
+  max-width: 440px;
+  color: $gray-1;
+  @include text(14px, 20px);
+}

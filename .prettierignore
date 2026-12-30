@@ -1,0 +1,7 @@
+node_modules
+dist
+certs
+package-lock.json
+src/api/schema.ts
+test-results
+playwright-report

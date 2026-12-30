@@ -1,0 +1,53 @@
+@use '@/styles/variables' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 542px;
+  padding: 16px 24px 34px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 88px;
+  border-bottom: 1px solid $gray-6;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.icon {
+  padding: 8px;
+  border-radius: 8px;
+  background: $icon-background;
+  color: $gray-1;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  @include text(16px, 24px, 600);
+  @include ellipsis;
+}
+
+.small {
+  color: $gray-3;
+  @include text(12px, 16px);
+  @include ellipsis;
+}
+
+.price {
+  text-align: right;
+}
+
+.amount {
+  color: $secondary;
+  @include text(16px, 24px, 600);
+}

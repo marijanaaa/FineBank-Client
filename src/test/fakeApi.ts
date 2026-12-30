@@ -1,0 +1,172 @@
+import { http, HttpResponse } from 'msw';
+import type { Account, BankConnection, Transaction, User } from '@/api/types';
+
+export const user: User = {
+  id: 'user-1',
+  fullName: 'Ana Test',
+  email: 'ana@example.com',
+};
+
+export const createAccount = (values: Partial<Account> = {}): Account => ({
+  id: 'account-1',
+  bankConnectionId: 'bank-1',
+  type: 'Checking',
+  name: 'Plaid Checking',
+  bankName: 'First Bank',
+  lastDigits: '1111',
+  balance: 1250.5,
+  currency: 'USD',
+  branchName: null,
+  connectionStatus: 'Ready',
+  lastUpdatedAt: '2026-12-01T10:00:00Z',
+  ...values,
+});
+
+export const createConnection = (
+  values: Partial<BankConnection> = {},
+): BankConnection => ({
+  id: 'bank-1',
+  bankName: 'First Bank',
+  bankLogo: null,
+  status: 'Ready',
+  lastUpdatedAt: '2026-12-01T10:00:00Z',
+  hasLastUpdateFailed: false,
+  ...values,
+});
+
+export const createTransactions = (count: number, name = 'Item'): Transaction[] =>
+  Array.from({ length: count }, (_, index) => ({
+    id: `${name}-${index}`,
+    accountId: 'account-1',
+    date: '2023-05-17',
+    description: `${name} ${index + 1}`,
+    merchantName: index === 0 ? null : 'Shop',
+    logoUrl: null,
+    category: 'Shopping',
+    paymentMethod: 'CreditCard',
+    type: 'Debit',
+    status: 'Complete',
+    receipt: `REF${index}`,
+    amount: 10 + index,
+    currency: 'USD',
+  }));
+
+const createState = () => ({
+  isLoggedIn: true,
+  accounts: [
+    createAccount(),
+    createAccount({
+      id: 'account-2',
+      type: 'CreditCard',
+      lastDigits: '2222',
+      balance: 300,
+    }),
+  ],
+  connections: [createConnection()],
+  transactions: createTransactions(9),
+  requests: [] as { method: string; path: string; body?: unknown }[],
+  userChecks: [] as string[],
+});
+
+export const fakeApi = { state: createState() };
+
+export const resetFakeApi = () => {
+  fakeApi.state = createState();
+};
+
+const noContent = () => new HttpResponse(null, { status: 204 });
+
+const getPage = (request: Request) => {
+  const search = new URL(request.url).searchParams;
+  const start = Number(search.get('cursor') ?? 0);
+  const end = start + Number(search.get('limit'));
+  const isRevenue = search.get('type') === 'Revenue';
+  const transactions = isRevenue
+    ? createTransactions(1, 'Salary')
+    : fakeApi.state.transactions;
+
+  return HttpResponse.json({
+    transactions: transactions.slice(start, end),
+    nextCursor: end < transactions.length ? String(end) : null,
+  });
+};
+
+const record = async (request: Request) => {
+  const text = await request.text();
+  fakeApi.state.requests.push({
+    method: request.method,
+    path: new URL(request.url).pathname,
+    body: text ? JSON.parse(text) : undefined,
+  });
+};
+
+export const handlers = [
+  http.get('*/api/users/me', ({ request }) => {
+    fakeApi.state.userChecks.push(request.url);
+    return fakeApi.state.isLoggedIn
+      ? HttpResponse.json(user)
+      : new HttpResponse(null, { status: 401 });
+  }),
+  http.post('*/api/auth/login', async ({ request }) => {
+    await record(request);
+    fakeApi.state.isLoggedIn = true;
+    return HttpResponse.json(user);
+  }),
+  http.post('*/api/auth/logout', () => {
+    fakeApi.state.isLoggedIn = false;
+    return noContent();
+  }),
+  http.post('*/api/auth/register', async ({ request }) => {
+    await record(request);
+    return HttpResponse.json(user, { status: 201 });
+  }),
+  http.post('*/api/auth/forgot-password', async ({ request }) => {
+    await record(request);
+    return new HttpResponse(null, { status: 202 });
+  }),
+  http.post('*/api/auth/reset-password', async ({ request }) => {
+    await record(request);
+    return noContent();
+  }),
+  http.get('*/api/accounts', () =>
+    HttpResponse.json({ totalBalance: 950.5, accounts: fakeApi.state.accounts }),
+  ),
+  http.get('*/api/accounts/:id', ({ params }) => {
+    const account = fakeApi.state.accounts.find(({ id }) => id === params.id);
+    return account
+      ? HttpResponse.json(account)
+      : HttpResponse.json({ detail: 'Account was not found.' }, { status: 404 });
+  }),
+  http.patch('*/api/accounts/:id', async ({ request }) => {
+    await record(request);
+    return noContent();
+  }),
+  http.delete('*/api/accounts/:id', async ({ request, params }) => {
+    await record(request);
+    fakeApi.state.accounts = fakeApi.state.accounts.filter(({ id }) => id !== params.id);
+    return noContent();
+  }),
+  http.get('*/api/accounts/:id/transactions', ({ request }) => getPage(request)),
+  http.get('*/api/transactions', ({ request }) => getPage(request)),
+  http.get('*/api/bank-connections', () => HttpResponse.json(fakeApi.state.connections)),
+  http.post('*/api/bank-connections/link-token', () =>
+    HttpResponse.json({ linkToken: 'link-new', expiresAt: '2030-01-01T00:00:00Z' }),
+  ),
+  http.post('*/api/bank-connections/:id/link-token', ({ params }) =>
+    HttpResponse.json({
+      linkToken: `link-${String(params.id)}`,
+      expiresAt: '2030-01-01T00:00:00Z',
+    }),
+  ),
+  http.post('*/api/bank-connections/:id/sync', async ({ request }) => {
+    await record(request);
+    return new HttpResponse(null, { status: 202 });
+  }),
+  http.post('*/api/bank-connections', async ({ request }) => {
+    await record(request);
+    return HttpResponse.json({
+      addedAccounts: [createAccount({ id: 'account-3' })],
+      alreadyConnectedAccounts: [createAccount()],
+    });
+  }),
+];

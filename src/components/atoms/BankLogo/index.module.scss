@@ -1,0 +1,16 @@
+@use '@/styles/variables' as *;
+
+.image {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $white;
+  object-fit: contain;
+}
+
+.name {
+  max-width: 128px;
+  color: $white;
+  @include text(12px, 28px, 500);
+  @include ellipsis;
+}

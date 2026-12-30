@@ -1,0 +1,7 @@
+@use '@/styles/variables' as *;
+
+.card {
+  border-radius: 8px;
+  background: $white;
+  box-shadow: $card-shadow;
+}

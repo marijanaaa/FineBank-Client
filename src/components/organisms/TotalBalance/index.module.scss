@@ -1,0 +1,122 @@
+@use '@/styles/variables' as *;
+
+.card {
+  height: 232px;
+  padding: 20px 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid $gray-6;
+}
+
+.total {
+  @include text(22px, 32px, 800);
+}
+
+.scope {
+  color: $secondary;
+  @include text(14px, 20px, 500);
+}
+
+.account {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  height: 96px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 4px;
+  background: $primary;
+  color: $white;
+}
+
+.soft {
+  color: $white-soft;
+  white-space: nowrap;
+  @include text(14px, 20px, 500);
+}
+
+.strong {
+  white-space: nowrap;
+  @include text(16px, 24px, 700);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 28px;
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.arrow {
+  padding: 4px;
+  border-radius: 50%;
+  background: $white;
+  color: $primary;
+
+  &:focus-visible {
+    outline-color: $white;
+  }
+}
+
+.slider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.previous,
+.next {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 80px;
+  border-radius: 4px;
+  @include text(14px, 20px, 500);
+
+  &:disabled {
+    color: $gray-4;
+  }
+}
+
+.previous svg {
+  transform: scaleX(-1);
+}
+
+.next {
+  justify-content: flex-end;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $gray-4;
+}
+
+.current {
+  background: $primary;
+}
