@@ -5,6 +5,7 @@ export * from './ErrorState';
 export * from './FormField';
 export * from './Messages';
 export * from './Messages/useMessages';
+export * from './SavingsChart';
 export * from './Section';
 export * from './SpendingChange';
 export * from './StateMessage';

@@ -1,0 +1,91 @@
+@use '@/styles/variables' as *;
+
+.card {
+  padding: 16px;
+}
+
+.empty {
+  color: $gray-3;
+  @include text(14px, 20px);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dateBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  width: 48px;
+  padding: 8px 6px;
+  border-radius: 8px;
+  background: $gray-6;
+}
+
+.month {
+  color: $gray-2;
+  @include text(12px, 16px, 600);
+}
+
+.day {
+  color: $secondary;
+  @include text(16px, 20px, 800);
+}
+
+.logo {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.logoFallback {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: $gray-6;
+  color: $gray-1;
+  @include text(13px, 16px, 700);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  color: $black;
+  @include text(15px, 20px, 800);
+}
+
+.lastCharge {
+  color: $gray-3;
+  @include text(12px, 18px);
+}
+
+.amount {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 1px solid $gray-5;
+  border-radius: 8px;
+  color: $black;
+  white-space: nowrap;
+  @include text(14px, 18px, 800);
+}

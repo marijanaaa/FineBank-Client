@@ -7,7 +7,7 @@ interface ProblemDetails {
 }
 
 interface RequestOptions {
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+  method?: 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
   body?: unknown;
   signal?: AbortSignal;
 }
@@ -57,13 +57,16 @@ export const apiRequest = async <TResponse = void>(
   path: string,
   { method = 'GET', body, signal }: RequestOptions = {},
 ): Promise<TResponse> => {
+  const isFormData = body instanceof FormData;
+
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       method,
       signal,
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers:
+        body === undefined || isFormData ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined || isFormData ? (body as FormData | undefined) : JSON.stringify(body),
     });
   } catch (error) {
     if (signal?.aborted) {

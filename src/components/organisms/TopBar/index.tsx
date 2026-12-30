@@ -1,3 +1,4 @@
+import BellIcon from '@/assets/icons/bell.svg?react';
 import ChevronsRightIcon from '@/assets/icons/chevrons-right.svg?react';
 import { formatToday } from '@/utils/format';
 import { SearchBox } from '../SearchBox';
@@ -15,6 +16,9 @@ export const TopBar = ({ greetingName }: TopBarProps) => (
       {formatToday(new Date())}
     </p>
     <div className={styles.spacer} />
+    <span className={styles.bell} role="img" aria-label="Notifications">
+      <BellIcon aria-hidden="true" />
+    </span>
     <SearchBox />
   </header>
 );

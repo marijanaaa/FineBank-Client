@@ -1,0 +1,82 @@
+@use '@/styles/variables' as *;
+
+.card {
+  position: relative;
+  min-height: 300px;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title {
+  color: $black;
+  @include text(18px, 24px, 800);
+}
+
+.menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.monthSelect {
+  margin: 0;
+  padding: 0 24px 0 0;
+  border: 0;
+  background: none;
+  color: $secondary;
+  appearance: none;
+  cursor: pointer;
+  field-sizing: content;
+  @include text(14px, 20px, 500);
+}
+
+.menu svg {
+  position: absolute;
+  right: 0;
+  color: $secondary;
+  pointer-events: none;
+  transform: rotate(90deg);
+}
+
+.legend {
+  display: flex;
+  gap: 24px;
+  color: $secondary;
+  @include text(12px, 16px, 500);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &::before {
+      width: 16px;
+      height: 0;
+      border-top: 2px solid;
+      content: '';
+    }
+  }
+}
+
+.current::before {
+  border-top-style: solid;
+  border-top-color: $primary;
+}
+
+.previous::before {
+  border-top-style: dashed;
+  border-top-color: $gray-4;
+}
+
+.loading {
+  opacity: 0.5;
+}

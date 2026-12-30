@@ -11,11 +11,14 @@ import type {
   User,
 } from '@/api/types';
 
-export const user: User = {
+export const createUser = (): User => ({
   id: 'user-1',
   fullName: 'Ana Test',
   email: 'ana@example.com',
-};
+  username: 'ana.test',
+  phoneNumber: null,
+  profilePictureUrl: null,
+});
 
 export const createAccount = (values: Partial<Account> = {}): Account => ({
   id: 'account-1',
@@ -155,6 +158,7 @@ const createState = () => ({
   goal: createGoal(),
   categoryLimits: createCategoryLimits(),
   bills: createBills(),
+  user: createUser(),
   isLoggedIn: true,
   accounts: [
     createAccount(),
@@ -207,13 +211,45 @@ export const handlers = [
   http.get('*/api/users/me', ({ request }) => {
     fakeApi.state.userChecks.push(request.url);
     return fakeApi.state.isLoggedIn
-      ? HttpResponse.json(user)
+      ? HttpResponse.json(fakeApi.state.user)
       : new HttpResponse(null, { status: 401 });
+  }),
+  http.patch('*/api/users/me', async ({ request }) => {
+    const body = (await request.clone().json()) as {
+      fullName: string;
+      username: string;
+      phoneNumber: string | null;
+    };
+    await record(request);
+    if (body.username === 'taken') {
+      return HttpResponse.json({ detail: 'This username is already taken.' }, { status: 409 });
+    }
+    fakeApi.state.user = { ...fakeApi.state.user, ...body };
+    return HttpResponse.json(fakeApi.state.user);
+  }),
+  http.put('*/api/users/me/picture', () => {
+    fakeApi.state.user = {
+      ...fakeApi.state.user,
+      profilePictureUrl: 'data:image/png;base64,ZmFrZQ==',
+    };
+    return HttpResponse.json(fakeApi.state.user);
+  }),
+  http.delete('*/api/users/me/picture', () => {
+    fakeApi.state.user = { ...fakeApi.state.user, profilePictureUrl: null };
+    return HttpResponse.json(fakeApi.state.user);
+  }),
+  http.post('*/api/users/me/password', async ({ request }) => {
+    const body = (await request.clone().json()) as { oldPassword: string; newPassword: string };
+    await record(request);
+    if (body.oldPassword === 'wrong-password') {
+      return HttpResponse.json({ detail: 'The current password is incorrect.' }, { status: 400 });
+    }
+    return noContent();
   }),
   http.post('*/api/auth/login', async ({ request }) => {
     await record(request);
     fakeApi.state.isLoggedIn = true;
-    return HttpResponse.json(user);
+    return HttpResponse.json(fakeApi.state.user);
   }),
   http.post('*/api/auth/logout', () => {
     fakeApi.state.isLoggedIn = false;
@@ -221,7 +257,7 @@ export const handlers = [
   }),
   http.post('*/api/auth/register', async ({ request }) => {
     await record(request);
-    return HttpResponse.json(user, { status: 201 });
+    return HttpResponse.json(fakeApi.state.user, { status: 201 });
   }),
   http.post('*/api/auth/forgot-password', async ({ request }) => {
     await record(request);
@@ -282,6 +318,19 @@ export const handlers = [
     await record(request);
     fakeApi.state.goal = { ...fakeApi.state.goal, ...body };
     return noContent();
+  }),
+  http.get('*/api/goals/savings-chart', ({ request }) => {
+    const url = new URL(request.url);
+    const month = url.searchParams.get('month') ?? '2026-01-01';
+    const [year, monthNumber] = month.split('-').map(Number);
+    const daysInMonth = new Date(year, monthNumber, 0).getDate();
+    // Odd, non-round amounts so they never collide with another fixture's round dollar figures.
+    const points = Array.from({ length: daysInMonth }, (_, index) => ({
+      date: `${month.slice(0, 8)}${String(index + 1).padStart(2, '0')}`,
+      currentAmount: index < daysInMonth - 5 ? index * 10 + 0.01 : null,
+      previousAmount: index < daysInMonth - 2 ? index * 10 + 0.02 : null,
+    }));
+    return HttpResponse.json({ month, points });
   }),
   http.get('*/api/goals/category-limits', () =>
     HttpResponse.json({ limits: fakeApi.state.categoryLimits }),

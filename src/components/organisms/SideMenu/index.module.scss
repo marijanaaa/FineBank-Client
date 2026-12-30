@@ -84,6 +84,7 @@
   height: 32px;
   border-radius: 50%;
   background: $secondary;
+  object-fit: cover;
   place-items: center;
   @include text(12px, 16px, 600);
 }

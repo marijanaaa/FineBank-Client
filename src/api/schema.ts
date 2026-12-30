@@ -1179,6 +1179,66 @@ export interface paths {
         };
         trace?: never;
     };
+    "/api/goals/savings-chart": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    month?: string;
+                    today?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SavingsChartResponseDto"];
+                        "application/json": components["schemas"]["SavingsChartResponseDto"];
+                        "text/json": components["schemas"]["SavingsChartResponseDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/goals/category-limits": {
         parameters: {
             query?: never;
@@ -1438,6 +1498,206 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["UpdateProfileRequestDto"];
+                    "text/json": components["schemas"]["UpdateProfileRequestDto"];
+                    "application/*+json": components["schemas"]["UpdateProfileRequestDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["UserResponseDto"];
+                        "application/json": components["schemas"]["UserResponseDto"];
+                        "text/json": components["schemas"]["UserResponseDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Conflict */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/users/me/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "multipart/form-data": {
+                        /** Format: binary */
+                        photo?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["UserResponseDto"];
+                        "application/json": components["schemas"]["UserResponseDto"];
+                        "text/json": components["schemas"]["UserResponseDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["UserResponseDto"];
+                        "application/json": components["schemas"]["UserResponseDto"];
+                        "text/json": components["schemas"]["UserResponseDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/me/password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["ChangePasswordRequestDto"];
+                    "text/json": components["schemas"]["ChangePasswordRequestDto"];
+                    "application/*+json": components["schemas"]["ChangePasswordRequestDto"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
         patch?: never;
         trace?: never;
     };
@@ -1527,6 +1787,10 @@ export interface components {
         ChangeAccountRequestDto: {
             branchName?: string | null;
         };
+        ChangePasswordRequestDto: {
+            oldPassword?: string | null;
+            newPassword?: string | null;
+        };
         /** @enum {string} */
         ComparisonPeriod: "Weekly" | "Monthly";
         ConnectBankRequestDto: {
@@ -1595,6 +1859,19 @@ export interface components {
             token?: string | null;
             newPassword?: string | null;
         };
+        SavingsChartPointResponseDto: {
+            /** Format: date */
+            date: string;
+            /** Format: double */
+            currentAmount: number | null;
+            /** Format: double */
+            previousAmount: number | null;
+        };
+        SavingsChartResponseDto: {
+            /** Format: date */
+            month: string;
+            points: components["schemas"]["SavingsChartPointResponseDto"][];
+        };
         SearchResponseDto: {
             transactions: components["schemas"]["TransactionResponseDto"][];
             accounts: components["schemas"]["AccountResponseDto"][];
@@ -1643,11 +1920,19 @@ export interface components {
         TransactionStatus: "Pending" | "Complete";
         /** @enum {string} */
         TransactionType: "Debit" | "Credit";
+        UpdateProfileRequestDto: {
+            fullName?: string | null;
+            username?: string | null;
+            phoneNumber?: string | null;
+        };
         UserResponseDto: {
             /** Format: uuid */
             id: string;
             fullName: string;
             email: string;
+            username: string;
+            phoneNumber: string | null;
+            profilePictureUrl: string | null;
         };
     };
     responses: never;

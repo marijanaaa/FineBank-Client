@@ -9,6 +9,7 @@ export * from './LoginPage';
 export * from './NotReadyPage';
 export * from './OverviewPage';
 export * from './ResetPasswordPage';
+export * from './SettingsPage';
 export * from './SignupPage';
 export * from './TermsPage';
 export * from './TransactionsPage';

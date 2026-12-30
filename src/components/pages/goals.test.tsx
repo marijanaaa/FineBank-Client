@@ -86,4 +86,14 @@ describe('Goals', () => {
 
     expect(await screen.findByRole('button', { name: 'Try again' })).toBeVisible();
   });
+
+  it('shows the saving summary chart for the selected month', async () => {
+    renderApp('/goals');
+
+    const table = await screen.findByRole('table', { name: 'Saving Summary' });
+    expect(within(table).getByRole('columnheader', { name: 'This month' })).toBeVisible();
+    expect(
+      within(table).getByRole('columnheader', { name: 'Same period last month' }),
+    ).toBeVisible();
+  });
 });

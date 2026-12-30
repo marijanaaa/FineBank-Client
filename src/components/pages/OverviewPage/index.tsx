@@ -8,7 +8,9 @@ import {
   ExpensesBreakdown,
   NoBankState,
   RecentTransactions,
+  SavingsGoalCard,
   TotalBalance,
+  UpcomingBills,
 } from '@/components/organisms';
 import { routes } from '@/router/routes';
 import styles from './index.module.scss';
@@ -49,9 +51,21 @@ export const OverviewPage = () => {
             {renderBalance()}
           </Section>
         </div>
-        <Section title="Recent Transaction" viewAllPath={routes.transactions} isCompact>
-          <RecentTransactions />
-        </Section>
+        <div className={styles.goals}>
+          <Section title="Goals" isCompact>
+            <SavingsGoalCard />
+          </Section>
+        </div>
+        <div className={styles.bills}>
+          <Section title="Upcoming Bill" viewAllPath={routes.bills} isCompact>
+            <UpcomingBills />
+          </Section>
+        </div>
+        <div className={styles.recent}>
+          <Section title="Recent Transaction" viewAllPath={routes.transactions} isCompact>
+            <RecentTransactions />
+          </Section>
+        </div>
         <div className={styles.spending}>
           <Section title="Statistics" isCompact>
             <ExpenseComparison defaultPeriod="Weekly" />

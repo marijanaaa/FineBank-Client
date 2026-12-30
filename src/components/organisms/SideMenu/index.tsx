@@ -64,9 +64,13 @@ export const SideMenu = ({ user }: SideMenuProps) => {
           Logout
         </button>
         <div className={styles.profile}>
-          <span className={styles.picture} aria-hidden="true">
-            {getInitials(user.fullName)}
-          </span>
+          {user.profilePictureUrl ? (
+            <img src={user.profilePictureUrl} alt="" className={styles.picture} />
+          ) : (
+            <span className={styles.picture} aria-hidden="true">
+              {getInitials(user.fullName)}
+            </span>
+          )}
           <div className={styles.user}>
             <p className={styles.name} title={user.fullName}>
               {user.fullName}
