@@ -1,0 +1,49 @@
+@use '@/styles/variables' as *;
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.icon {
+  padding: 11px 8px;
+  border-radius: 8px;
+  background: $gray-4;
+  color: $secondary;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  color: $gray-1;
+  @include text(16px, 24px, 500);
+}
+
+.amount {
+  color: $secondary;
+  @include text(18px, 24px, 800);
+  @include ellipsis;
+}
+
+.adjust {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid $primary;
+  border-radius: 6px;
+  background: $white;
+  color: $primary;
+  @include text(13px, 18px, 600);
+
+  &:hover {
+    background: $gray-6;
+  }
+}

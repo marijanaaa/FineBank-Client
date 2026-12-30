@@ -3,7 +3,9 @@ import type {
   Account,
   BankConnection,
   CategoryExpenses,
+  CategoryLimit,
   ExpenseComparison,
+  Goal,
   Transaction,
   User,
 } from '@/api/types';
@@ -96,6 +98,22 @@ const createComparisons = (): Record<string, ExpenseComparison> => ({
   },
 });
 
+const createGoal = (): Goal => ({
+  targetAmount: 1000,
+  presentAmount: 400,
+  isEditable: true,
+  previousMonth: { targetAmount: 1000, presentAmount: 600 },
+});
+
+const createCategoryLimits = (): CategoryLimit[] => [
+  { category: 'Housing', amount: 700 },
+  { category: 'Food', amount: 300 },
+  { category: 'Transportation', amount: null },
+  { category: 'Entertainment', amount: null },
+  { category: 'Shopping', amount: null },
+  { category: 'Others', amount: null },
+];
+
 const createState = () => ({
   comparisons: createComparisons(),
   categoryExpenses: [
@@ -106,6 +124,8 @@ const createState = () => ({
     createCategoryExpenses('Shopping', 420, 0),
     createCategoryExpenses('Others'),
   ],
+  goal: createGoal(),
+  categoryLimits: createCategoryLimits(),
   isLoggedIn: true,
   accounts: [
     createAccount(),
@@ -209,6 +229,27 @@ export const handlers = [
   http.get('*/api/expenses/categories', () =>
     HttpResponse.json(fakeApi.state.categoryExpenses),
   ),
+  http.get('*/api/goals', () => HttpResponse.json(fakeApi.state.goal)),
+  http.patch('*/api/goals', async ({ request }) => {
+    const body = (await request.clone().json()) as {
+      targetAmount: number;
+      presentAmount: number;
+    };
+    await record(request);
+    fakeApi.state.goal = { ...fakeApi.state.goal, ...body };
+    return noContent();
+  }),
+  http.get('*/api/goals/category-limits', () =>
+    HttpResponse.json({ limits: fakeApi.state.categoryLimits }),
+  ),
+  http.patch('*/api/goals/category-limits/:category', async ({ request, params }) => {
+    const { amount } = (await request.clone().json()) as { amount: number };
+    await record(request);
+    fakeApi.state.categoryLimits = fakeApi.state.categoryLimits.map((limit) =>
+      limit.category === params.category ? { ...limit, amount } : limit,
+    );
+    return noContent();
+  }),
   http.get('*/api/bank-connections', () => HttpResponse.json(fakeApi.state.connections)),
   http.post('*/api/bank-connections/link-token', () =>
     HttpResponse.json({ linkToken: 'link-new', expiresAt: '2030-01-01T00:00:00Z' }),

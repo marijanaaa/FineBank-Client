@@ -12,4 +12,6 @@ export const queryKeys = {
     ['transactions', 'expense-comparison', period, today] as const,
   categoryExpenses: (today: string) =>
     ['transactions', 'category-expenses', today] as const,
+  goal: (month: string, today: string) => ['goals', month, today] as const,
+  categoryLimits: ['goals', 'category-limits'] as const,
 };

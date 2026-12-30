@@ -3,6 +3,7 @@ export * from './BalancesPage';
 export * from './ErrorPage';
 export * from './ExpensesPage';
 export * from './ForgotPasswordPage';
+export * from './GoalsPage';
 export * from './LoginPage';
 export * from './NotReadyPage';
 export * from './OverviewPage';

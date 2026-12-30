@@ -1030,6 +1030,216 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/goals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    today?: string;
+                    month?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["GoalResponseDto"];
+                        "application/json": components["schemas"]["GoalResponseDto"];
+                        "text/json": components["schemas"]["GoalResponseDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["SetGoalRequestDto"];
+                    "text/json": components["schemas"]["SetGoalRequestDto"];
+                    "application/*+json": components["schemas"]["SetGoalRequestDto"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/goals/category-limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CategoryLimitsResponseDto"];
+                        "application/json": components["schemas"]["CategoryLimitsResponseDto"];
+                        "text/json": components["schemas"]["CategoryLimitsResponseDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/goals/category-limits/{category}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    category: components["schemas"]["TransactionCategory"];
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": components["schemas"]["SetCategoryLimitRequestDto"];
+                    "text/json": components["schemas"]["SetCategoryLimitRequestDto"];
+                    "application/*+json": components["schemas"]["SetCategoryLimitRequestDto"];
+                };
+            };
+            responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
     "/api/transactions": {
         parameters: {
             query?: never;
@@ -1185,6 +1395,14 @@ export interface components {
             changePercentage: number | null;
             latestTransactions: components["schemas"]["CategoryTransactionResponseDto"][];
         };
+        CategoryLimitResponseDto: {
+            category: components["schemas"]["TransactionCategory"];
+            /** Format: double */
+            amount: number | null;
+        };
+        CategoryLimitsResponseDto: {
+            limits: components["schemas"]["CategoryLimitResponseDto"][];
+        };
         CategoryTransactionResponseDto: {
             /** Format: uuid */
             id: string;
@@ -1221,6 +1439,20 @@ export interface components {
         ForgotPasswordRequestDto: {
             email?: string | null;
         };
+        GoalResponseDto: {
+            /** Format: double */
+            targetAmount: number;
+            /** Format: double */
+            presentAmount: number;
+            isEditable: boolean;
+            previousMonth: components["schemas"]["GoalSummaryResponseDto"];
+        };
+        GoalSummaryResponseDto: {
+            /** Format: double */
+            targetAmount: number;
+            /** Format: double */
+            presentAmount: number;
+        };
         LinkTokenResponseDto: {
             linkToken: string;
             /** Format: date-time */
@@ -1250,6 +1482,18 @@ export interface components {
             email?: string | null;
             token?: string | null;
             newPassword?: string | null;
+        };
+        SetCategoryLimitRequestDto: {
+            /** Format: double */
+            amount?: number;
+        };
+        SetGoalRequestDto: {
+            /** Format: double */
+            targetAmount?: number;
+            /** Format: double */
+            presentAmount?: number;
+            /** Format: date */
+            today?: string | null;
         };
         /** @enum {string} */
         TransactionCategory: "Housing" | "Food" | "Transportation" | "Entertainment" | "Shopping" | "Others" | "Income" | "Transfer";

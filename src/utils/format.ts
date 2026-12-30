@@ -25,6 +25,14 @@ export const formatMoney = (amount: number | null, currency?: string | null) => 
   }
 };
 
+export const formatCompactMoney = (amount: number) =>
+  new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency: defaultCurrency,
+    notation: 'compact',
+    maximumFractionDigits: 0,
+  }).format(amount);
+
 const getDateParts = (date: string) => {
   const [year, month, day] = date.split('-').map(Number);
   const monthName = new Date(year, month - 1, day).toLocaleDateString(locale, {
