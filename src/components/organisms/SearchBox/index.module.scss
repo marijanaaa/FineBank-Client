@@ -1,0 +1,108 @@
+@use '@/styles/variables' as *;
+
+.container {
+  position: relative;
+  width: 352px;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  background: $white;
+  box-shadow: 0 2px 26px rgba(106, 22, 58, 0.04);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: $black;
+  @include text(16px, 24px);
+
+  &::placeholder {
+    color: $gray-3;
+  }
+
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  color: $secondary;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 10;
+  max-height: 420px;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: $white;
+  box-shadow: $card-shadow;
+}
+
+.state {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  color: $gray-2;
+  @include text(14px, 20px, 500);
+}
+
+.sectionTitle {
+  padding: 12px 20px 4px;
+  color: $gray-2;
+  @include text(12px, 16px, 700);
+  text-transform: uppercase;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: $gray-6;
+  }
+}
+
+.itemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.itemTitle {
+  color: $black;
+  @include text(14px, 20px, 600);
+  @include ellipsis;
+}
+
+.itemSubtitle {
+  color: $gray-3;
+  @include text(12px, 16px);
+}
+
+.itemValue {
+  flex-shrink: 0;
+  color: $secondary;
+  @include text(14px, 20px, 600);
+}

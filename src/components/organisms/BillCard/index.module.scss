@@ -1,0 +1,67 @@
+@use '@/styles/variables' as *;
+
+.dateBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 56px;
+  padding: 12px 8px;
+  border-radius: 8px;
+  background: $gray-6;
+}
+
+.month {
+  color: $gray-2;
+  @include text(14px, 18px, 600);
+}
+
+.day {
+  color: $secondary;
+  @include text(20px, 28px, 800);
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.logoFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $gray-6;
+  color: $gray-1;
+  @include text(14px, 18px, 700);
+}
+
+.name {
+  color: $black;
+  @include text(16px, 22px, 800);
+}
+
+.description {
+  color: $gray-3;
+  @include text(13px, 20px);
+}
+
+.lastCharge {
+  color: $gray-3;
+  white-space: nowrap;
+  @include text(14px, 20px);
+}
+
+.amount {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1px solid $gray-5;
+  border-radius: 8px;
+  color: $black;
+  white-space: nowrap;
+  @include text(15px, 20px, 800);
+}

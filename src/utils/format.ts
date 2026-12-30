@@ -1,4 +1,4 @@
-import type { AccountType } from '@/api/types';
+import type { AccountType, BillFrequency } from '@/api/types';
 
 const locale = 'en-US';
 const defaultCurrency = 'USD';
@@ -33,7 +33,7 @@ export const formatCompactMoney = (amount: number) =>
     maximumFractionDigits: 0,
   }).format(amount);
 
-const getDateParts = (date: string) => {
+export const getDateParts = (date: string) => {
   const [year, month, day] = date.split('-').map(Number);
   const monthName = new Date(year, month - 1, day).toLocaleDateString(locale, {
     month: 'short',
@@ -82,6 +82,17 @@ export const formatShortAccountNumber = (lastDigits: string | null) =>
   formatAccountNumber(lastDigits).slice(-9);
 
 export const formatAccountType = (type: AccountType) => accountTypeNames[type];
+
+const billFrequencyNames: Record<BillFrequency, string> = {
+  Weekly: 'Weekly',
+  Biweekly: 'Every 2 weeks',
+  SemiMonthly: 'Twice a month',
+  Monthly: 'Monthly',
+  Annually: 'Yearly',
+  Unknown: 'Recurring',
+};
+
+export const formatBillFrequency = (frequency: BillFrequency) => billFrequencyNames[frequency];
 
 export const getFirstName = (fullName: string) => fullName.trim().split(/\s+/)[0];
 

@@ -819,6 +819,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/bills": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["BillResponseDto"][];
+                        "application/json": components["schemas"]["BillResponseDto"][];
+                        "text/json": components["schemas"]["BillResponseDto"][];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/dev/bank-connections": {
         parameters: {
             query?: never;
@@ -1240,6 +1286,54 @@ export interface paths {
         };
         trace?: never;
     };
+    "/api/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SearchResponseDto"];
+                        "application/json": components["schemas"]["SearchResponseDto"];
+                        "text/json": components["schemas"]["SearchResponseDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/transactions": {
         parameters: {
             query?: never;
@@ -1387,6 +1481,24 @@ export interface components {
         };
         /** @enum {string} */
         BankConnectionStatus: "Loading" | "Ready" | "ReconnectRequired" | "ConnectAgainRequired";
+        /** @enum {string} */
+        BillFrequency: "Unknown" | "Weekly" | "Biweekly" | "SemiMonthly" | "Monthly" | "Annually";
+        BillResponseDto: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            frequency: components["schemas"]["BillFrequency"];
+            /** Format: double */
+            amount: number;
+            /** Format: date */
+            nextDueDate: string;
+            /** Format: date */
+            lastChargeDate: string;
+            logoUrl: string | null;
+            bankName: string;
+            accountName: string;
+            accountLastDigits: string | null;
+        };
         CategoryExpensesResponseDto: {
             category: components["schemas"]["TransactionCategory"];
             /** Format: double */
@@ -1482,6 +1594,11 @@ export interface components {
             email?: string | null;
             token?: string | null;
             newPassword?: string | null;
+        };
+        SearchResponseDto: {
+            transactions: components["schemas"]["TransactionResponseDto"][];
+            accounts: components["schemas"]["AccountResponseDto"][];
+            bills: components["schemas"]["BillResponseDto"][];
         };
         SetCategoryLimitRequestDto: {
             /** Format: double */

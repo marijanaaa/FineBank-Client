@@ -22,3 +22,7 @@
   color: $gray-3;
   @include text(14px, 20px);
 }
+
+.spacer {
+  flex: 1;
+}

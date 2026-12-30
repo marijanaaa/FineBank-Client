@@ -1,5 +1,6 @@
 import ChevronsRightIcon from '@/assets/icons/chevrons-right.svg?react';
 import { formatToday } from '@/utils/format';
+import { SearchBox } from '../SearchBox';
 import styles from './index.module.scss';
 
 interface TopBarProps {
@@ -13,5 +14,7 @@ export const TopBar = ({ greetingName }: TopBarProps) => (
       <ChevronsRightIcon aria-hidden="true" />
       {formatToday(new Date())}
     </p>
+    <div className={styles.spacer} />
+    <SearchBox />
   </header>
 );

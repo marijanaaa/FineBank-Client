@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router-dom';
 import {
   AccountDetailsPage,
   BalancesPage,
+  BillsPage,
   ErrorPage,
   ExpensesPage,
   ForgotPasswordPage,
@@ -41,7 +42,7 @@ export const routeObjects: RouteObject[] = [
           { path: routes.balances, element: <BalancesPage /> },
           { path: routes.accountDetails, element: <AccountDetailsPage /> },
           { path: routes.transactions, element: <TransactionsPage /> },
-          { path: routes.bills, element: <NotReadyPage title="Bills" /> },
+          { path: routes.bills, element: <BillsPage /> },
           { path: routes.expenses, element: <ExpensesPage /> },
           { path: routes.goals, element: <GoalsPage /> },
           { path: routes.settings, element: <NotReadyPage title="Settings" /> },

@@ -2,6 +2,7 @@ import { http, HttpResponse } from 'msw';
 import type {
   Account,
   BankConnection,
+  Bill,
   CategoryExpenses,
   CategoryLimit,
   ExpenseComparison,
@@ -105,6 +106,33 @@ const createGoal = (): Goal => ({
   previousMonth: { targetAmount: 1000, presentAmount: 600 },
 });
 
+const createBills = (): Bill[] => [
+  {
+    id: 'bill-1',
+    name: 'Rent',
+    frequency: 'Monthly',
+    amount: 1200,
+    nextDueDate: '2027-01-05',
+    lastChargeDate: '2026-12-05',
+    logoUrl: null,
+    bankName: 'First Bank',
+    accountName: 'Plaid Checking',
+    accountLastDigits: '1111',
+  },
+  {
+    id: 'bill-2',
+    name: 'Netflix',
+    frequency: 'Monthly',
+    amount: 15.99,
+    nextDueDate: '2027-01-12',
+    lastChargeDate: '2026-12-12',
+    logoUrl: 'https://logo.example/netflix.png',
+    bankName: 'First Bank',
+    accountName: 'Plaid Checking',
+    accountLastDigits: '1111',
+  },
+];
+
 const createCategoryLimits = (): CategoryLimit[] => [
   { category: 'Housing', amount: 700 },
   { category: 'Food', amount: 300 },
@@ -126,6 +154,7 @@ const createState = () => ({
   ],
   goal: createGoal(),
   categoryLimits: createCategoryLimits(),
+  bills: createBills(),
   isLoggedIn: true,
   accounts: [
     createAccount(),
@@ -229,6 +258,21 @@ export const handlers = [
   http.get('*/api/expenses/categories', () =>
     HttpResponse.json(fakeApi.state.categoryExpenses),
   ),
+  http.get('*/api/bills', () => HttpResponse.json(fakeApi.state.bills)),
+  http.get('*/api/search', ({ request }) => {
+    const term = (new URL(request.url).searchParams.get('q') ?? '').trim().toLowerCase();
+    const includes = (value: string | null | undefined) => !!value?.toLowerCase().includes(term);
+    if (term.length < 2) {
+      return HttpResponse.json({ transactions: [], accounts: [], bills: [] });
+    }
+    return HttpResponse.json({
+      transactions: fakeApi.state.transactions.filter(
+        (x) => includes(x.description) || includes(x.merchantName),
+      ),
+      accounts: fakeApi.state.accounts.filter((x) => includes(x.name) || includes(x.bankName)),
+      bills: fakeApi.state.bills.filter((x) => includes(x.name)),
+    });
+  }),
   http.get('*/api/goals', () => HttpResponse.json(fakeApi.state.goal)),
   http.patch('*/api/goals', async ({ request }) => {
     const body = (await request.clone().json()) as {
