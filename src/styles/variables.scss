@@ -23,6 +23,8 @@ $form-border: #d0d5dd;
 
 $card-shadow: 0 20px 25px rgba(76, 103, 100, 0.1);
 
+$sidebar-width: 280px;
+
 @mixin text($size, $height, $weight: 400) {
   font-size: $size;
   line-height: $height;

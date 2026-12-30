@@ -31,6 +31,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  min-width: 0;
   margin-top: 24px;
 }
 
@@ -38,12 +39,18 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 .stat {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  min-width: 0;
+
+  > div {
+    min-width: 0;
+  }
 
   dt {
     color: $gray-2;
@@ -51,14 +58,16 @@
   }
 
   dd {
+    overflow-wrap: anywhere;
     color: $secondary;
-    @include text(20px, 28px, 700);
+    @include text(17px, 24px, 700);
   }
 }
 
 .icon {
   display: flex;
-  padding: 8px;
+  flex-shrink: 0;
+  padding: 6px;
   border-radius: 8px;
   background: $gray-6;
   color: $primary;
@@ -69,7 +78,7 @@
   flex-direction: column;
   align-items: center;
   flex-shrink: 0;
-  width: 160px;
+  width: 136px;
 }
 
 .dial {
