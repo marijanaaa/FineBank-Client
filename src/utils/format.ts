@@ -40,6 +40,21 @@ export const formatDate = (date: string) => {
 
 export const formatShortDate = (date: string) => formatDate(date).replace(',', '');
 
+export const formatMonth = (date: string) => getDateParts(date).monthName;
+
+export const formatWeekday = (date: string) => {
+  const [year, month, day] = date.split('-').map(Number);
+  const weekday = new Date(year, month - 1, day).toLocaleDateString(locale, {
+    weekday: 'short',
+  });
+  return `${day} ${weekday}`;
+};
+
+export const getLocalDate = (now: Date) =>
+  [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map((part) => String(part).padStart(2, '0'))
+    .join('-');
+
 export const formatToday = (today: Date) =>
   today.toLocaleDateString(locale, { month: 'short', day: 'numeric', year: 'numeric' });
 

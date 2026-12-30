@@ -1,0 +1,50 @@
+@use '@/styles/variables' as *;
+
+.chart {
+  height: 202px;
+
+  :global(.recharts-cartesian-axis-tick-value) {
+    fill: $gray-2;
+    font-size: 14px;
+  }
+
+  :global(.recharts-cartesian-grid) line {
+    stroke: $gray-6;
+  }
+}
+
+.current path {
+  fill: $primary;
+}
+
+.previous path {
+  fill: $gray-5;
+}
+
+.cursor {
+  fill: $gray-6;
+  fill-opacity: 0.6;
+}
+
+.tooltip {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: $white;
+  box-shadow: 0 4px 16px rgba(25, 25, 25, 0.16);
+  color: $gray-1;
+  @include text(12px, 18px);
+
+  strong {
+    color: $black;
+    font-size: 14px;
+  }
+}
+
+.table {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -61,4 +61,4 @@ The browser tests create new test users in the database of the running API.
 
 ## Not built yet
 
-Bills, Expenses, Goals, Settings, Google login, search, notifications, and the goals, bills and charts on Overview are waiting for their API endpoints.
+Bills, Goals, Settings, Google login, search, notifications, and the goals and bills on Overview are waiting for their API endpoints.

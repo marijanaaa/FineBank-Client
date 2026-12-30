@@ -1,0 +1,16 @@
+@use '@/styles/variables' as *;
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.increase {
+  color: $red;
+}
+
+.decrease {
+  color: $green;
+  transform: rotate(180deg);
+}

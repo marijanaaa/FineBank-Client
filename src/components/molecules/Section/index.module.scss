@@ -32,3 +32,9 @@
     color: $primary;
   }
 }
+
+.note {
+  align-self: flex-end;
+  color: $gray-2;
+  @include text(12px, 16px, 500);
+}

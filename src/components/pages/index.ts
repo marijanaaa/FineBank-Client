@@ -1,6 +1,7 @@
 export * from './AccountDetailsPage';
 export * from './BalancesPage';
 export * from './ErrorPage';
+export * from './ExpensesPage';
 export * from './ForgotPasswordPage';
 export * from './LoginPage';
 export * from './NotReadyPage';

@@ -4,6 +4,8 @@ import { Card, Spinner } from '@/components/atoms';
 import { ErrorState, Section } from '@/components/molecules';
 import {
   BankNotice,
+  ExpenseComparison,
+  ExpensesBreakdown,
   NoBankState,
   RecentTransactions,
   TotalBalance,
@@ -42,12 +44,22 @@ export const OverviewPage = () => {
         ))}
       </div>
       <div className={styles.grid}>
-        <Section title="Total Balance" isCompact>
-          {renderBalance()}
-        </Section>
+        <div className={styles.balance}>
+          <Section title="Total Balance" isCompact>
+            {renderBalance()}
+          </Section>
+        </div>
         <Section title="Recent Transaction" viewAllPath={routes.transactions} isCompact>
           <RecentTransactions />
         </Section>
+        <div className={styles.spending}>
+          <Section title="Statistics" isCompact>
+            <ExpenseComparison defaultPeriod="Weekly" />
+          </Section>
+          <Section title="Expenses Breakdown" note="*Compare to last month" isCompact>
+            <ExpensesBreakdown />
+          </Section>
+        </div>
       </div>
     </div>
   );

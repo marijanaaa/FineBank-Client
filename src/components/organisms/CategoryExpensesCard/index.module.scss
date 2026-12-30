@@ -1,0 +1,102 @@
+@use '@/styles/variables' as *;
+
+.card {
+  min-height: 238px;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 78px;
+  padding: 0 24px;
+  background: $gray-5;
+}
+
+.icon {
+  padding: 11px 8px;
+  border-radius: 8px;
+  background: $gray-4;
+  color: $secondary;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  color: $gray-1;
+  @include text(16px, 24px, 500);
+}
+
+.total {
+  @include text(18px, 24px, 800);
+  @include ellipsis;
+}
+
+.change {
+  text-align: right;
+  color: $gray-1;
+  @include text(16px, 24px, 500);
+}
+
+.note {
+  @include text(12px, 16px);
+}
+
+.transactions {
+  padding: 0 24px 8px;
+}
+
+.transaction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 76px;
+
+  & + & {
+    border-top: 1px solid $gray-6;
+  }
+}
+
+.description {
+  min-width: 0;
+  color: $secondary;
+  @include text(16px, 24px, 600);
+  @include ellipsis;
+}
+
+.price {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.amount {
+  color: $secondary;
+  @include text(16px, 24px, 600);
+}
+
+.date {
+  color: $gray-3;
+  @include text(12px, 16px);
+}
+
+.empty {
+  padding: 24px;
+  color: $gray-1;
+  @include text(14px, 20px);
+}
+
+@media (max-width: 1400px) {
+  .header {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .note {
+    max-width: 76px;
+  }
+}

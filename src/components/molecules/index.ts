@@ -1,3 +1,4 @@
+export * from './ComparisonChart';
 export * from './Dialog';
 export * from './DialogActions';
 export * from './ErrorState';
@@ -5,5 +6,6 @@ export * from './FormField';
 export * from './Messages';
 export * from './Messages/useMessages';
 export * from './Section';
+export * from './SpendingChange';
 export * from './StateMessage';
 export * from './Tabs';

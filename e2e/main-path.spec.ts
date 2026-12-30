@@ -35,6 +35,15 @@ test('a new user sees accounts and transactions of a test bank', async ({ page }
   await expect(page.getByText('All Accounts')).toBeVisible();
   await expect(page.locator('main li').first()).toBeVisible({ timeout: 60_000 });
 
+  await expect(page.locator('.recharts-bar-rectangle path').first()).toBeVisible();
+
+  await page.getByRole('link', { name: 'Open Expenses: Food' }).click();
+  await expect(page.getByRole('heading', { name: 'Expenses Comparison' })).toBeVisible();
+  await expect(page.locator('.recharts-bar-rectangle path').first()).toBeVisible();
+  await page.getByLabel('Comparison', { exact: true }).selectOption('Weekly');
+  await expect(page.getByText('Last Week').first()).toBeAttached();
+  await expect(page.getByRole('listitem', { name: 'Food' })).toBeVisible();
+
   await page.getByRole('link', { name: 'Transactions', exact: true }).click();
   await page.getByRole('button', { name: 'Load More' }).click();
   await expect(page.locator('tbody tr').nth(7)).toBeVisible();

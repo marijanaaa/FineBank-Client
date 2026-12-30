@@ -1,5 +1,12 @@
 import { http, HttpResponse } from 'msw';
-import type { Account, BankConnection, Transaction, User } from '@/api/types';
+import type {
+  Account,
+  BankConnection,
+  CategoryExpenses,
+  ExpenseComparison,
+  Transaction,
+  User,
+} from '@/api/types';
 
 export const user: User = {
   id: 'user-1',
@@ -51,7 +58,54 @@ export const createTransactions = (count: number, name = 'Item'): Transaction[] 
     currency: 'USD',
   }));
 
+const createCategoryExpenses = (
+  category: CategoryExpenses['category'],
+  amount = 0,
+  changePercentage: number | null = null,
+): CategoryExpenses => ({
+  category,
+  amount,
+  changePercentage,
+  latestTransactions:
+    amount === 0
+      ? []
+      : [
+          {
+            id: `${category}-1`,
+            date: '2023-05-17',
+            description: `${category} payment`,
+            amount,
+          },
+        ],
+});
+
+const createComparisons = (): Record<string, ExpenseComparison> => ({
+  Weekly: {
+    period: 'Weekly',
+    points: [
+      { startDate: '2023-05-21', currentAmount: 120, previousAmount: 80.5 },
+      { startDate: '2023-05-22', currentAmount: null, previousAmount: 0 },
+    ],
+  },
+  Monthly: {
+    period: 'Monthly',
+    points: [
+      { startDate: '2023-01-01', currentAmount: 900, previousAmount: null },
+      { startDate: '2023-02-01', currentAmount: 400, previousAmount: 700 },
+    ],
+  },
+});
+
 const createState = () => ({
+  comparisons: createComparisons(),
+  categoryExpenses: [
+    createCategoryExpenses('Housing', 250, 15),
+    createCategoryExpenses('Food', 350, -8),
+    createCategoryExpenses('Transportation', 50),
+    createCategoryExpenses('Entertainment'),
+    createCategoryExpenses('Shopping', 420, 0),
+    createCategoryExpenses('Others'),
+  ],
   isLoggedIn: true,
   accounts: [
     createAccount(),
@@ -148,6 +202,13 @@ export const handlers = [
   }),
   http.get('*/api/accounts/:id/transactions', ({ request }) => getPage(request)),
   http.get('*/api/transactions', ({ request }) => getPage(request)),
+  http.get('*/api/expenses/comparison', ({ request }) => {
+    const period = new URL(request.url).searchParams.get('period') ?? 'Monthly';
+    return HttpResponse.json(fakeApi.state.comparisons[period]);
+  }),
+  http.get('*/api/expenses/categories', () =>
+    HttpResponse.json(fakeApi.state.categoryExpenses),
+  ),
   http.get('*/api/bank-connections', () => HttpResponse.json(fakeApi.state.connections)),
   http.post('*/api/bank-connections/link-token', () =>
     HttpResponse.json({ linkToken: 'link-new', expiresAt: '2030-01-01T00:00:00Z' }),

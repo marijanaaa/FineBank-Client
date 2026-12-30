@@ -7,6 +7,7 @@ import styles from './index.module.scss';
 interface SectionProps {
   title: string;
   viewAllPath?: string;
+  note?: string;
   isCompact?: boolean;
   isPageTitle?: boolean;
   children: ReactNode;
@@ -15,6 +16,7 @@ interface SectionProps {
 export const Section = ({
   title,
   viewAllPath,
+  note,
   isCompact = false,
   isPageTitle = false,
   children,
@@ -31,6 +33,7 @@ export const Section = ({
         <Heading id={titleId} className={styles.title}>
           {title}
         </Heading>
+        {note && <p className={styles.note}>{note}</p>}
         {viewAllPath && (
           <Link
             to={viewAllPath}

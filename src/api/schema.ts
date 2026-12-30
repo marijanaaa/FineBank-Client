@@ -911,6 +911,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/expenses/comparison": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    period?: components["schemas"]["ComparisonPeriod"];
+                    today?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ExpenseComparisonResponseDto"];
+                        "application/json": components["schemas"]["ExpenseComparisonResponseDto"];
+                        "text/json": components["schemas"]["ExpenseComparisonResponseDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/expenses/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    today?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CategoryExpensesResponseDto"][];
+                        "application/json": components["schemas"]["CategoryExpensesResponseDto"][];
+                        "text/json": components["schemas"]["CategoryExpensesResponseDto"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/problem+json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/transactions": {
         parameters: {
             query?: never;
@@ -1058,15 +1177,46 @@ export interface components {
         };
         /** @enum {string} */
         BankConnectionStatus: "Loading" | "Ready" | "ReconnectRequired" | "ConnectAgainRequired";
+        CategoryExpensesResponseDto: {
+            category: components["schemas"]["TransactionCategory"];
+            /** Format: double */
+            amount: number;
+            /** Format: double */
+            changePercentage: number | null;
+            latestTransactions: components["schemas"]["CategoryTransactionResponseDto"][];
+        };
+        CategoryTransactionResponseDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date */
+            date: string;
+            description: string;
+            /** Format: double */
+            amount: number;
+        };
         ChangeAccountRequestDto: {
             branchName?: string | null;
         };
+        /** @enum {string} */
+        ComparisonPeriod: "Weekly" | "Monthly";
         ConnectBankRequestDto: {
             publicToken?: string | null;
         };
         ConnectBankResponseDto: {
             addedAccounts: components["schemas"]["AccountResponseDto"][];
             alreadyConnectedAccounts: components["schemas"]["AccountResponseDto"][];
+        };
+        ExpenseComparisonPointResponseDto: {
+            /** Format: date */
+            startDate: string;
+            /** Format: double */
+            currentAmount: number | null;
+            /** Format: double */
+            previousAmount: number | null;
+        };
+        ExpenseComparisonResponseDto: {
+            period: components["schemas"]["ComparisonPeriod"];
+            points: components["schemas"]["ExpenseComparisonPointResponseDto"][];
         };
         ForgotPasswordRequestDto: {
             email?: string | null;

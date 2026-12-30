@@ -1,0 +1,97 @@
+@use '@/styles/variables' as *;
+
+.card {
+  min-height: 212px;
+  padding: 8px 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 221fr 240fr 219fr;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  height: 98px;
+  padding-left: 34px;
+
+  &:nth-child(3n + 1) {
+    padding-left: 16px;
+  }
+
+  &:nth-child(-n + 3) {
+    border-bottom: 1px solid $gray-6;
+  }
+
+  &:not(:nth-child(3n + 1))::before {
+    position: absolute;
+    top: 14px;
+    bottom: 0;
+    left: 0;
+    border-left: 1px solid $gray-6;
+    content: '';
+  }
+
+  &:nth-child(n + 4)::before {
+    top: 0;
+    bottom: 8px;
+  }
+}
+
+.icon {
+  padding: 16px 8px;
+  border-radius: 8px;
+  background: $icon-background;
+  color: $gray-1;
+}
+
+.text {
+  min-width: 85px;
+}
+
+.name {
+  color: $gray-1;
+  @include text(12px, 16px, 500);
+  @include ellipsis;
+}
+
+.amount {
+  @include text(16px, 24px, 700);
+  @include ellipsis;
+}
+
+.change {
+  height: 16px;
+  color: $gray-2;
+  @include text(12px, 16px, 500);
+}
+
+.arrow {
+  margin-left: -12px;
+  color: $gray-3;
+
+  &:hover {
+    color: $primary;
+  }
+}
+
+@media (max-width: 1400px) {
+  .item,
+  .item:nth-child(3n + 1) {
+    gap: 8px;
+    padding-left: 8px;
+  }
+
+  .text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .arrow {
+    margin-left: -8px;
+  }
+}

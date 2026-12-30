@@ -1,4 +1,4 @@
-import type { TransactionFilter } from './types';
+import type { ComparisonPeriod, TransactionFilter } from './types';
 
 export const queryKeys = {
   currentUser: ['current-user'] as const,
@@ -8,4 +8,8 @@ export const queryKeys = {
   transactions: ['transactions'] as const,
   transactionList: (source: string, filter: TransactionFilter) =>
     ['transactions', source, filter] as const,
+  expenseComparison: (period: ComparisonPeriod, today: string) =>
+    ['transactions', 'expense-comparison', period, today] as const,
+  categoryExpenses: (today: string) =>
+    ['transactions', 'category-expenses', today] as const,
 };
