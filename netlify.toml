@@ -1,0 +1,30 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The browser sees one address, so the login cookie works. Must stay above the "/*" rule.
+[[redirects]]
+  from = "/api/*"
+  to = "https://0af21b87.doasp.net/api/:splat"
+  status = 200
+  force = true
+
+# Lets the app open its own pages, such as /login, after a refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
